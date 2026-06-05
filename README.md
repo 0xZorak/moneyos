@@ -1,36 +1,74 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MoneyOS 🪙
 
-## Getting Started
+### *Your Sovereign, Non-Custodial AI Financial Chief-of-Staff*
 
-First, run the development server:
+MoneyOS is a premium, privacy-first personal financial copilot designed to help Web3 native users understand their money, track their assets, and make smarter spending decisions with confidence. 
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Unlike traditional portfolio trackers that overwhelm users with rows of spreadsheets, token lists, and complex charts, **MoneyOS focuses on high-signal, actionable intelligence**. 
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 💡 Why MoneyOS is Needed
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Information Overload in Web3**: Most crypto trackers show lists of balances and transactions without context. MoneyOS translates raw on-chain data into simple, actionable insights.
+2. **Action Over Analytics**: By calculating a deterministic **Crypto Health Score** and proposing **"One Move that Matters"** today, MoneyOS guides users toward positive financial habits rather than passive tracking.
+3. **Private by Design**: Financial data is deeply sensitive. MoneyOS is built with sovereign, private principles. Plaintext keys and credentials remain server-only, and browser calculations handle local interaction securely.
+4. **Context-Aware Decisions**: With the **Adaptive Pacing Engine** and the **AI Affordability Check**, you can test scenario changes (like making a major purchase) against your active savings goals before spending a single dollar.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 🚀 Key Features
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* **⛓️ EVM Multi-Chain Portfolio**: Connect any EVM Web3 wallet to track your assets and balances across Ethereum, Arbitrum, Base, Polygon, Optimism, and Binance Smart Chain (BSC).
+* **🧠 Deterministic Crypto Health Score**: A robust, versioned score (0–100) based on savings consistency, cash-flow stability, bill coverage, spending control, and savings milestone pace.
+* **📈 Adaptive Pacing Engine**: Define custom savings milestones (e.g., buying a laptop) and let the engine monitor your pace relative to spending and portfolio value.
+* **🔍 AI Affordability Scenario Calculator**: Run instant checks on planned purchases (e.g., *"Can I buy a MacBook Pro?"*). The system evaluates your current buffers and savings goals to calculate an AI Decision Score (0–100) and risk level.
+* **💬 Grounded AI Assistant Drawer**: Ask open-ended questions about your financial health, transaction histories, or allocation. Your queries are processed securely, utilizing Google Gemini.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🛠️ Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* **Framework**: [Next.js 15](https://nextjs.org) (App Router, Turbopack) & React 19
+* **Styling**: TailwindCSS v4 with harmonious premium dark/emerald styling
+* **Web3 Integration**: [RainbowKit](https://www.rainbowkit.com) & [Wagmi](https://wagmi.sh) (v2) for wallet connectivity
+* **Charts & Animations**: [Recharts](https://recharts.org) & [Framer Motion](https://www.framer.com/motion) for smooth interactive transitions
+* **AI Orchestration**: Google Gemini (via `@google/genai` API) with deterministic local fallbacks
+* **Database & Auth**: Supabase (PostgreSQL)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+
+## ⚙️ Getting Started
+
+### Prerequisites
+
+You need a free Google Gemini API Key. Get one from [Google AI Studio](https://aistudio.google.com/).
+
+### Local Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/0xZorak/moneyos.git
+   cd moneyos/web
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Configure environment variables. Create a `.env.local` file in the `web` folder:
+   ```env
+   # Google Gemini API key for live AI assistant grounding
+   GEMINI_API_KEY=your_gemini_api_key_here
+
+   # RainbowKit / WalletConnect project ID (optional - default testing key is configured)
+   NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=
+   ```
+
+4. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+Open [http://localhost:3000](http://localhost:3000) to view the application.
