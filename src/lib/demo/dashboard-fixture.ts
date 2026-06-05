@@ -73,7 +73,7 @@ export const dashboardFixture: DashboardSnapshot = {
       id: "awaiting-wallet",
       eyebrow: "Portfolio Scan",
       title: "Connect your wallet to see signals",
-      body: "Once your EVM wallet is connected, MoneyOS will analyse your on-chain transaction history and asset balances to surface real spending patterns.",
+      body: "Once your EVM wallet is connected, Wei-Agent will analyse your on-chain transaction history and asset balances to surface real spending patterns.",
       tone: "neutral",
       value: "Pending",
     },

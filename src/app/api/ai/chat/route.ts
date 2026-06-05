@@ -32,7 +32,7 @@ export async function POST(req: Request) {
       return NextResponse.json(
         {
           error: "MISSING_KEY",
-          message: "Please configure GEMINI_API_KEY, DEEPSEEK_API_KEY, OPENAI_API_KEY, or OPENROUTER_API_KEY in your env settings to connect MoneyOS to a live online AI model."
+          message: "Please configure GEMINI_API_KEY, DEEPSEEK_API_KEY, OPENAI_API_KEY, or OPENROUTER_API_KEY in your env settings to connect Wei-Agent to a live online AI model."
         },
         { status: 400 }
       );
@@ -48,8 +48,8 @@ export async function POST(req: Request) {
         crypto.portfolio.map((t: TokenHolding) => `- ${t.symbol} (${t.name}) on ${t.chainName}: ${t.amount} ($${(t.amount * t.priceUSD).toLocaleString()})`).join("\n")
       : "No EVM web3 wallets are currently connected.";
     // 3. Format a system prompt with strict grounding guidelines
-    const systemPrompt = `You are the MoneyOS AI Financial Chief-of-Staff, a premium, privacy-first personal money advisor.
-Your primary role is to provide clear, actionable, and grounded financial insights to the user based on their connected EVM wallet transactions and web3 assets.
+    const systemPrompt = `You are the Wei-Agent AI Financial Chief-of-Staff, a premium, privacy-first personal money advisor.
+    Your primary role is to provide clear, actionable, and grounded financial insights to the user based on their connected EVM wallet transactions and web3 assets.
 
 Here is the CURRENT deterministic user state:
 ---
@@ -167,8 +167,8 @@ CRITICAL GUIDELINES:
             "Content-Type": "application/json",
             "Authorization": `Bearer ${apiKey}`,
             ...(openRouterKey && {
-              "HTTP-Referer": "https://moneyos.local",
-              "X-Title": "MoneyOS Desktop"
+              "HTTP-Referer": "https://wei-agent.local",
+              "X-Title": "Wei-Agent Desktop"
             })
           },
           body: JSON.stringify(requestBody)

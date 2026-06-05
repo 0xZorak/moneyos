@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "MoneyOS | Your AI Financial Chief-of-Staff",
+  title: "Wei-Agent | Your AI Financial Chief-of-Staff",
   description: "Understand your money, avoid expensive mistakes, and save with confidence.",
 };
 

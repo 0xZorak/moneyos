@@ -525,7 +525,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
       return;
     }
 
-    const storageKey = `moneyos-goals-${walletAddress.toLowerCase()}`;
+    const storageKey = `wei-agent-goals-${walletAddress.toLowerCase()}`;
     const saved = localStorage.getItem(storageKey);
     if (saved) {
       try {
@@ -549,7 +549,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
   useEffect(() => {
     if (!walletAddress) return; // only persist when a wallet is connected
     if (isGoalsMounted.current) {
-      const storageKey = `moneyos-goals-${walletAddress.toLowerCase()}`;
+      const storageKey = `wei-agent-goals-${walletAddress.toLowerCase()}`;
       localStorage.setItem(storageKey, JSON.stringify(goals));
     } else {
       isGoalsMounted.current = true;
@@ -588,7 +588,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
   const [chatMessages, setChatMessages] = useState<{ sender: "user" | "bot"; text: string; time: string }[]>([
     {
       sender: "bot",
-      text: "Hi, I'm MoneyOS, your AI Financial Chief-of-Staff. I can analyze your connected EVM wallet transactions and portfolio assets to track yields, audit goals, and run purchase affordability scenarios. Let me know what you'd like to analyze!",
+      text: "Hi, I'm Wei-Agent, your AI Financial Chief-of-Staff. I can analyze your connected EVM wallet transactions and portfolio assets to track yields, audit goals, and run purchase affordability scenarios. Let me know what you'd like to analyze!",
       time: "10:30 AM"
     }
   ]);
@@ -857,7 +857,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
           <div className="grid size-9 place-items-center rounded-xl bg-[#176b50] text-white">
             <AgentLogo size={18} />
           </div>
-          <span className="text-xl font-black tracking-[-0.05em]">MoneyOS</span>
+          <span className="text-xl font-black tracking-[-0.05em]">Wei-Agent</span>
         </div>
         <nav className="mt-12 space-y-1.5">
           {navItems.map((item) => (
@@ -878,7 +878,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
             onClick={() => setShowAIDrawer(true)}
             className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-semibold text-[#6d7d77] hover:bg-[#f3f6f3] hover:text-[#263630] transition"
           >
-            <AgentLogo size={18} /> Ask MoneyOS
+            <AgentLogo size={18} /> Ask Wei-Agent
           </button>
         </nav>
 
@@ -896,7 +896,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
             <div className="grid size-8 place-items-center rounded-xl bg-[#176b50] text-white">
               <AgentLogo size={16} />
             </div>
-            <span className="text-lg font-black tracking-[-0.05em]">MoneyOS</span>
+            <span className="text-lg font-black tracking-[-0.05em]">Wei-Agent</span>
           </div>
           <div className="hidden items-center gap-2 text-sm text-[#70817b] lg:flex">
             <BookOpen size={16} /> Daily crypto briefing
@@ -935,7 +935,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
                       <AgentLogo size={32} />
                     </div>
                     <h2 className="text-2xl font-black tracking-[-0.03em] text-[#17231f] mt-6">
-                      Welcome to MoneyOS
+                      Welcome to Wei-Agent
                     </h2>
                     <p className="text-sm text-[#6d7d77] max-w-sm mt-3 leading-6">
                       Connect your EVM Web3 wallet to load your on-chain transactions, calculate crypto health score, and initialize your portfolio overview dashboard.
@@ -1163,7 +1163,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
                             }}
                             className="mt-6 rounded-full shadow-sm"
                           >
-                            Ask MoneyOS <ArrowRight size={16} />
+                            Ask Wei-Agent <ArrowRight size={16} />
                           </Button>
                           <Button 
                             variant="secondary"
@@ -1944,7 +1944,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
                     <Bot size={18} />
                   </div>
                   <div>
-                    <h3 className="text-sm font-black tracking-tight text-[#17231f]">Ask MoneyOS</h3>
+                    <h3 className="text-sm font-black tracking-tight text-[#17231f]">Ask Wei-Agent</h3>
                     <span className="text-[10px] font-bold text-[#176b50] flex items-center gap-0.5">
                       <span className="size-1.5 bg-[#176b50] rounded-full animate-pulse" /> Grounded Assistant Live
                     </span>

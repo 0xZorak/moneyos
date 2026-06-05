@@ -1,18 +1,18 @@
-# MoneyOS 🪙
+# Wei-Agent 🪙
 
 ### *Your Sovereign, Non-Custodial AI Financial Chief-of-Staff*
 
-MoneyOS is a premium, privacy-first personal financial copilot designed to help Web3 native users understand their money, track their assets, and make smarter spending decisions with confidence. 
+Wei-Agent is a premium, privacy-first personal financial copilot designed to help Web3 native users understand their money, track their assets, and make smarter spending decisions with confidence. 
 
-Unlike traditional portfolio trackers that overwhelm users with rows of spreadsheets, token lists, and complex charts, **MoneyOS focuses on high-signal, actionable intelligence**. 
+Unlike traditional portfolio trackers that overwhelm users with rows of spreadsheets, token lists, and complex charts, **Wei-Agent focuses on high-signal, actionable intelligence**. 
 
 ---
 
-## 💡 Why MoneyOS is Needed
+## 💡 Why Wei-Agent is Needed
 
-1. **Information Overload in Web3**: Most crypto trackers show lists of balances and transactions without context. MoneyOS translates raw on-chain data into simple, actionable insights.
-2. **Action Over Analytics**: By calculating a deterministic **Crypto Health Score** and proposing **"One Move that Matters"** today, MoneyOS guides users toward positive financial habits rather than passive tracking.
-3. **Private by Design**: Financial data is deeply sensitive. MoneyOS is built with sovereign, private principles. Plaintext keys and credentials remain server-only, and browser calculations handle local interaction securely.
+1. **Information Overload in Web3**: Most crypto trackers show lists of balances and transactions without context. Wei-Agent translates raw on-chain data into simple, actionable insights.
+2. **Action Over Analytics**: By calculating a deterministic **Crypto Health Score** and proposing **"One Move that Matters"** today, Wei-Agent guides users toward positive financial habits rather than passive tracking.
+3. **Private by Design**: Financial data is deeply sensitive. Wei-Agent is built with sovereign, private principles. Plaintext keys and credentials remain server-only, and browser calculations handle local interaction securely.
 4. **Context-Aware Decisions**: With the **Adaptive Pacing Engine** and the **AI Affordability Check**, you can test scenario changes (like making a major purchase) against your active savings goals before spending a single dollar.
 
 ---
@@ -48,8 +48,8 @@ You need a free Google Gemini API Key. Get one from [Google AI Studio](https://a
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/0xZorak/moneyos.git
-   cd moneyos/web
+   git clone https://github.com/0xZorak/wei-agent.git
+   cd wei-agent/web
    ```
 
 2. Install dependencies:

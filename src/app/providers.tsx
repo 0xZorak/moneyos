@@ -14,7 +14,7 @@ import "@rainbow-me/rainbowkit/styles.css";
 const projectId = process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || "3fcc6b16d1b67ed66fc65e833ae22f6a";
 
 const config = getDefaultConfig({
-  appName: "MoneyOS",
+  appName: "Wei-Agent",
   projectId: projectId,
   chains: [mainnet, arbitrum, base, polygon, optimism, bsc],
   ssr: true,

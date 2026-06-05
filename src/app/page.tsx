@@ -2,7 +2,7 @@ import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { dashboardFixture } from "@/lib/demo/dashboard-fixture";
 
 export const metadata = {
-  title: "MoneyOS — Your Crypto Portfolio Command Centre",
+  title: "Wei-Agent — Your Crypto Portfolio Command Centre",
   description: "Track your multi-chain EVM wallet and assets. Ask AI questions grounded in your real-time on-chain data.",
 };
 
