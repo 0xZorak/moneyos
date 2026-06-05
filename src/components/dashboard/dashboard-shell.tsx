@@ -16,8 +16,7 @@ import {
   X,
   Send,
   Compass,
-  Coins,
-  Upload
+  Coins
 } from "lucide-react";
 
 import { Area, AreaChart, ResponsiveContainer, Tooltip as RechartsTooltip, XAxis } from "recharts";
@@ -44,15 +43,13 @@ function AgentLogo({ size = 18, className = "" }: { size?: number; className?: s
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { WebGLBackground } from "@/components/ui/WebGLBackground";
-import { NormalizedTransaction, useUploadStore } from "@/stores/upload-store";
-import { StatementDropzone } from "./statement-dropzone";
-import { UncertainReview } from "./uncertain-review";
 import type { DashboardSnapshot, Insight } from "@/lib/demo/dashboard-fixture";
 import { cn, formatMoney } from "@/lib/utils";
 import {
   calculateHealthScore,
   calculateGoalPace,
   SavingsGoal,
+  NormalizedTransaction,
 } from "@/lib/finance/engine";
 
 interface AffResult {
@@ -215,13 +212,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
   const { address: walletAddress, isConnected: walletConnected } = useAccount();
   const { data: ethBalance } = useBalance({ address: walletAddress || undefined });
 
-  // Upload & review state from Zustand store
-  const {
-    showUploadModal,
-    setShowUploadModal,
-    showReviewModal,
-    setShowReviewModal
-  } = useUploadStore();
+
 
   const [currentSnapshot, setCurrentSnapshot] = useState<DashboardSnapshot>(snapshot);
 
@@ -365,10 +356,6 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
   const [chartPeriod, setChartPeriod] = useState<"7d" | "30d" | "yearly">("30d");
 
   const aggregatedChartData = useMemo(() => {
-    if (!walletConnected) {
-      return [];
-    }
-
     const now = new Date();
     
     if (chartPeriod === "7d") {
@@ -436,7 +423,7 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
       }
       return result;
     }
-  }, [transactions, chartPeriod, walletConnected]);
+  }, [transactions, chartPeriod]);
 
   // Load on-chain portfolio & transactions via Zerion API
   useEffect(() => {
@@ -1101,11 +1088,11 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
                           </div>
                         </div>
 
-                        {!walletConnected ? (
+                        {transactions.length === 0 ? (
                           <div className="flex flex-col items-center justify-center py-16 gap-3">
                             <LineChart size={32} className="text-[#c1ddd3] animate-pulse" />
                             <p className="text-xs text-[#70817b] text-center max-w-xs">
-                              Connect your wallet to visualize your historical on-chain transaction volumes.
+                              Connect your wallet or upload statements to visualize your transaction history volume.
                             </p>
                           </div>
                         ) : (
@@ -2025,63 +2012,6 @@ export function DashboardShell({ snapshot }: { snapshot: DashboardSnapshot }) {
           </>
         )}
       </AnimatePresence>
-
-      {/* MODAL: Statement Ingestion */}
-      {showUploadModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-xl rounded-3xl bg-white p-6 shadow-2xl border border-[#dde5de] space-y-5"
-          >
-            <div className="flex items-center justify-between pb-3 border-b border-[#f2f4f1]">
-              <div className="flex items-center gap-1.5 text-[#176b50]">
-                <Upload size={18} />
-                <h2 className="text-lg font-black tracking-[-0.04em]">Upload Bank Statement</h2>
-              </div>
-              <button
-                onClick={() => setShowUploadModal(false)}
-                className="rounded-full p-1.5 text-[#6d7d77] hover:bg-[#f6f7f2]"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <StatementDropzone />
-          </motion.div>
-        </div>
-      )}
-
-      {/* MODAL: Uncertain Transactions Review */}
-      {showReviewModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="w-full max-w-3xl rounded-3xl bg-white p-6 shadow-2xl border border-[#dde5de] space-y-5"
-          >
-            <div className="flex items-center justify-between pb-3 border-b border-[#f2f4f1]">
-              <div className="flex items-center gap-1.5 text-[#176b50]">
-                <Compass size={18} />
-                <h2 className="text-lg font-black tracking-[-0.04em]">Review Ingested Statement</h2>
-              </div>
-              <button
-                onClick={() => setShowReviewModal(false)}
-                className="rounded-full p-1.5 text-[#6d7d77] hover:bg-[#f6f7f2]"
-              >
-                <X size={18} />
-              </button>
-            </div>
-            <UncertainReview onSave={(confirmedTxs) => {
-              // Merge uploaded transactions with existing ones
-              setTransactions(prev => {
-                const existingIds = new Set(prev.map(t => t.id));
-                const uniqueNew = confirmedTxs.filter(t => !existingIds.has(t.id));
-                return [...uniqueNew, ...prev];
-              });
-            }} />
-          </motion.div>
-        </div>
-      )}
     </div>
   );
 }

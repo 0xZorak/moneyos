@@ -1,4 +1,14 @@
-import { NormalizedTransaction } from "@/stores/upload-store";
+export type NormalizedTransaction = {
+  id: string;
+  date: string;
+  description: string;
+  amountMinor: number;
+  category: string;
+  status: "confirmed" | "uncertain";
+  reason?: string;
+  chain?: string;
+  chainName?: string;
+};
 
 export type HealthScoreBreakdown = {
   score: number;
